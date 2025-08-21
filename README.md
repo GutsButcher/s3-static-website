@@ -8,14 +8,13 @@ This project demonstrates modern DevOps practices for deploying static websites 
 - **High Performance**: Global content delivery via CloudFront CDN
 - **Security**: HTTPS enforcement, Origin Access Control, and secure S3 configuration
 - **Scalability**: Serverless architecture that scales automatically
-- **Cost Efficiency**: Pay-per-use model with optimized caching strategies
 - **Infrastructure as Code**: Fully automated deployment using Terraform
 
 ## 🏗️ Architecture Overview
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌─────────────┐     ┌──────────┐
-│  Cloudflare │────▶│  CloudFront  │────▶│  S3 Bucket  │     │   ACM    │
+│  Cloudflare │────▶│  CloudFront  │───▶│  S3 Bucket  │──▶ │   ACM    │
 │     DNS     │     │     CDN      │     │  (Private)  │     │  (SSL)   │
 └─────────────┘     └──────────────┘     └─────────────┘     └──────────┘
        │                    │                     │                  │
@@ -25,23 +24,7 @@ This project demonstrates modern DevOps practices for deploying static websites 
    gwynbliedd.com                          error.html
 ```
 
-## 📁 Project Structure
 
-```
-s3-static-website/
-├── demo-app/               # React application
-│   ├── public/            # Static assets
-│   ├── src/               # React source code
-│   └── package.json       # Node.js dependencies
-├── terraform/             # Infrastructure as Code
-│   ├── s3-website/        # S3 bucket module
-│   ├── cloudfront/        # CloudFront CDN module
-│   ├── cloudflare-dns/    # DNS management module
-│   ├── main.tf            # Main Terraform configuration
-│   ├── variables.tf       # Variable definitions
-│   └── outputs.tf         # Output values
-└── CLAUDE.md              # AI assistant guidance
-```
 
 ## 🚀 Quick Start
 
@@ -162,16 +145,7 @@ terraform output
 2. Sync to S3: `aws s3 sync build/ s3://bucket-name/ --delete`
 3. Invalidate cache: `aws cloudfront create-invalidation --distribution-id ID --paths "/*"`
 
-## 💰 Cost Estimation
 
-Monthly costs (approximate):
-- **S3 Storage**: $0.023/GB
-- **S3 Requests**: $0.0004 per 1,000 requests
-- **CloudFront Transfer**: $0.085/GB (first 10TB)
-- **CloudFront Requests**: $0.0075 per 10,000 HTTPS requests
-- **Route 53**: $0.50/hosted zone + $0.40/million queries
-
-*Actual costs depend on traffic and data transfer*
 
 ## 🚨 Troubleshooting
 
